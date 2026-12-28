@@ -46,6 +46,7 @@ SET
     
 select * from ev_dataset ;
 
+
 CREATE TABLE EV_Manufacturer
 (
     Manufacturer_ID INT PRIMARY KEY AUTO_INCREMENT,
@@ -83,7 +84,6 @@ SELECT COUNT(*) AS Total_Customers
 FROM EV_DATASET;
 
 -- QUERY 2
--- SQL CONCEPT: SELECT and LIMIT
 -- BUSINESS INSIGHT: Preview customer records before starting analysis.
 SELECT *
 FROM EV_DATASET
@@ -91,20 +91,15 @@ LIMIT 10;
 
 
 -- QUERY 3
--- SQL CONCEPT: DESCRIBE
 -- BUSINESS INSIGHT: Understand column names and data types before analysis.
 DESCRIBE EV_DATASET;
 
-
 -- QUERY 4
--- SQL CONCEPT: DISTINCT
 -- BUSINESS INSIGHT: Identify the different gender categories in the dataset.
 SELECT DISTINCT Gender
 FROM EV_DATASET;
 
-
 -- QUERY 5
--- SQL CONCEPT: GROUP BY
 -- BUSINESS INSIGHT: Understand the distribution of customers across city types.
 SELECT
     City_Type,
@@ -114,22 +109,18 @@ GROUP BY City_Type;
 
 
 -- QUERY 6
--- SQL CONCEPT: MAX()
 -- BUSINESS INSIGHT: Identify the highest annual income among customers.
 SELECT MAX(Annual_Income_USD) AS Highest_Income
 FROM EV_DATASET;
 
 
 -- QUERY 7
--- SQL CONCEPT: WHERE
 -- BUSINESS INSIGHT: Identify customers who own more than two cars.
 SELECT *
 FROM EV_DATASET
 WHERE Number_of_Cars_Owned > 2;
 
-
 -- QUERY 8
--- SQL CONCEPT: Conditional Aggregation
 -- BUSINESS INSIGHT: Identify which columns have missing data.
 SELECT
     SUM(id IS NULL) AS Null_ID,
@@ -151,7 +142,6 @@ FROM EV_DATASET;
 
 
 -- QUERY 9
--- SQL CONCEPT: IS NULL and OR
 -- BUSINESS INSIGHT: Identify customer records that need data cleaning.
 SELECT *
 FROM EV_DATASET
@@ -173,7 +163,6 @@ WHERE id IS NULL
 
 
 -- QUERY 10
--- SQL CONCEPT: HAVING
 -- BUSINESS INSIGHT: Detect duplicate customer IDs that may affect analysis.
 SELECT
     id,
@@ -184,7 +173,6 @@ GROUP BY id
 HAVING COUNT(*) > 1;
 
 -- QUERY 11
--- SQL CONCEPT: Conditional Aggregation with AVG()
 -- BUSINESS INSIGHT: Compare customer profiles of EV buyers and non-buyers.
 
 SELECT
@@ -198,7 +186,6 @@ WHERE Will_Buy_EV IS NOT NULL
 GROUP BY Will_Buy_EV;
 
 -- QUERY 12
--- SQL CONCEPT: ROW_NUMBER() and Window Functions
 -- BUSINESS INSIGHT: Identify the median income of EV-interested customers.
 
 WITH Income_Ranking AS (
@@ -221,7 +208,6 @@ WHERE Row_Num IN (
 );
 
 -- QUERY 13
--- SQL CONCEPT: Common Table Expression (CTE) with ROW_NUMBER()
 -- BUSINESS INSIGHT: Identify the typical daily commute distance of customers.
 
 WITH Commute_Ranking AS (
@@ -243,7 +229,6 @@ WHERE Row_Num IN (
 );
 
 -- QUERY 14
--- SQL CONCEPT: NTILE()
 -- BUSINESS INSIGHT: Identify which income quartile has the highest EV purchase intention.
 
 WITH Income_Groups AS (
@@ -271,7 +256,6 @@ GROUP BY Income_Quartile
 ORDER BY Income_Quartile;
 
 -- QUERY 15
--- SQL CONCEPT: CASE WHEN
 -- BUSINESS INSIGHT: Identify the age segment with the strongest EV purchase intention.
 
 SELECT
@@ -296,7 +280,6 @@ GROUP BY Age_Group
 ORDER BY Purchase_Rate DESC;
 
 -- QUERY 16
--- SQL CONCEPT: CASE with GROUP BY
 -- BUSINESS INSIGHT: Identify which daily commute segment shows stronger EV purchase intention.
 
 SELECT
@@ -319,7 +302,6 @@ GROUP BY Commute_Group
 ORDER BY Purchase_Rate DESC;
 
 -- QUERY 17
--- SQL CONCEPT: GROUP BY Multiple Columns
 -- BUSINESS INSIGHT: Understand customer purchase intention across city and gender combinations.
 
 SELECT
@@ -338,7 +320,6 @@ GROUP BY City_Type, Gender
 ORDER BY City_Type, Purchase_Rate DESC;
 
 -- QUERY 18
--- SQL CONCEPT: Multi-dimensional Aggregation
 -- BUSINESS INSIGHT: Identify high-interest customer segments based on city and existing vehicle type.
 
 SELECT
@@ -357,7 +338,6 @@ GROUP BY City_Type, Current_Car_Type
 ORDER BY Purchase_Rate DESC;
 
 -- QUERY 19
--- SQL CONCEPT: Multiple-column GROUP BY with Conditional Aggregation
 -- BUSINESS INSIGHT: Understand the combined relationship between charging access, subsidies and EV purchase intention.
 
 SELECT
@@ -376,7 +356,6 @@ GROUP BY Home_Charging_Possible, Subsidy_Available
 ORDER BY Purchase_Rate DESC;
 
 -- QUERY 20
--- SQL CONCEPT: Multi-dimensional GROUP BY
 -- BUSINESS INSIGHT: Identify customers whose environmental attitudes and range anxiety are associated with EV purchase intention.
 
 SELECT
@@ -397,9 +376,7 @@ GROUP BY Environmental_Concern_Level, Range_Anxiety_Level
 ORDER BY Purchase_Rate DESC;
 
 -- QUERY 21
--- SQL CONCEPT: IF()
--- BUSINESS INSIGHT: Identify records that may need
--- further validation in home charging information.
+-- BUSINESS INSIGHT: Identify records that may need further validation in home charging information.
 
 SELECT
     id,
@@ -416,9 +393,7 @@ SELECT
 FROM EV_DATASET;
 
 -- QUERY 22
--- SQL CONCEPT: ABS()
--- BUSINESS INSIGHT: Measure the difference between home
--- and workplace charging infrastructure.
+-- BUSINESS INSIGHT: Measure the difference between home and workplace charging infrastructure.
 
 SELECT
     id,
@@ -437,7 +412,6 @@ ORDER BY Charging_Station_Gap DESC
 LIMIT 10;
 
 -- QUERY 23
--- CONCEPT: SCALAR SUBQUERY
 -- INSIGHT: Identify customers earning above the overall average.
 
 SELECT
@@ -453,9 +427,7 @@ WHERE Annual_Income_USD > (
 );
 
 -- QUERY 24
--- SQL CONCEPT: CASE WHEN, GROUP BY, Conditional Aggregation
--- BUSINESS QUESTION:
--- Does home charging station availability relate to EV purchase intention?
+-- BUSINESS QUESTION: Does home charging station availability relate to EV purchase intention?
 
 SELECT
 
@@ -500,7 +472,6 @@ GROUP BY Home_Station_Group
 
 ORDER BY Purchase_Rate DESC;
 
--- Concept: CASE WHEN and Conditional Aggregation
 -- Query Number: 25
 -- Business Question: How does workplace charging station availability affect EV purchase intention?
 
@@ -523,31 +494,7 @@ WHERE Charging_Stations_Near_Work IS NOT NULL
 GROUP BY Work_Charging_Group
 ORDER BY Purchase_Rate DESC;
 
--- Concept: CASE WHEN and GROUP BY
 -- Query Number: 26
--- Business Question: Which car ownership group has the highest EV purchase intention?
-
-SELECT
-    CASE
-        WHEN Number_of_Cars_Owned = 1 THEN 'One Car'
-        WHEN Number_of_Cars_Owned = 2 THEN 'Two Cars'
-        ELSE 'More Than Two Cars'
-    END AS Car_Ownership_Group,
-    COUNT(*) AS Total_Customers,
-    SUM(CASE WHEN Will_Buy_EV = 'Yes' THEN 1 ELSE 0 END)
-        AS Interested_Customers,
-    ROUND(
-        SUM(CASE WHEN Will_Buy_EV = 'Yes' THEN 1 ELSE 0 END)
-        * 100.0 / COUNT(*), 2
-    ) AS Purchase_Rate
-FROM EV_DATASET
-WHERE Number_of_Cars_Owned IS NOT NULL
-  AND Will_Buy_EV IS NOT NULL
-GROUP BY Car_Ownership_Group
-ORDER BY Purchase_Rate DESC;
-
--- Concept: GROUP BY and Conditional Aggregation
--- Query Number: 27
 -- Business Question: How does range anxiety influence customers' EV purchase intention?
 
 SELECT
@@ -565,8 +512,7 @@ WHERE Range_Anxiety_Level IS NOT NULL
 GROUP BY Range_Anxiety_Level
 ORDER BY Purchase_Rate DESC;
 
--- Concept: WHERE, GROUP BY and HAVING
--- Query Number: 28
+-- Query Number: 27
 -- Business Question: Which city types have more than 100 environmentally concerned customers who are not interested in buying EVs?
 
 SELECT
@@ -579,8 +525,7 @@ GROUP BY City_Type
 HAVING COUNT(*) > 100
 ORDER BY Non_Interested_Customers DESC;
 
--- Concept: Correlated Subquery
--- Query Number: 29
+-- Query Number: 28
 -- Business Question: Which customers earn more than the average income of their own city type?
 SELECT
     E1.id,
@@ -594,8 +539,7 @@ WHERE E1.Annual_Income_USD > (
     WHERE E2.City_Type = E1.City_Type
 );
 
--- Concept: CTE and RANK()
--- Query Number: 30
+-- Query Number: 29
 -- Business Question: Which city type ranks highest in EV purchase intention?
 
 WITH City_Analysis AS (
@@ -617,8 +561,7 @@ SELECT
     RANK() OVER (ORDER BY Purchase_Rate DESC) AS City_Rank
 FROM City_Analysis;
 
--- Concept: ROW_NUMBER() and PARTITION BY
--- Query Number: 31
+-- Query Number: 30
 -- Business Question: Who are the top 3 highest-income EV-interested customers in each city type?
 
 WITH Customer_Ranking AS (
@@ -638,8 +581,7 @@ SELECT *
 FROM Customer_Ranking
 WHERE Income_Rank <= 3;
 
--- Concept: DENSE_RANK() and PARTITION BY
--- Query Number: 32
+-- Query Number: 31
 -- Business Question: Which EV-interested customers have the longest daily commute distances in each city?
 
 WITH Commute_Ranking AS (
@@ -659,8 +601,7 @@ SELECT *
 FROM Commute_Ranking
 WHERE Commute_Rank <= 3;
 
--- Concept: NTILE(), LAG() and LEAD()
--- Query Number: 33
+-- Query Number: 32
 -- Business Question: How does EV purchase intention change between income quartiles?
 
 WITH Income_Groups AS (
@@ -695,8 +636,7 @@ SELECT
     ) AS Next_Quartile_Rate
 FROM Quartile_Analysis;
 
--- Concept: FIRST_VALUE() Window Function
--- Query Number: 34
+-- Query Number: 33
 -- Business Question: How does each city's purchase rate compare with the highest-performing city?
 
 WITH City_Analysis AS (
@@ -723,32 +663,7 @@ SELECT
     ) AS Highest_Purchase_Rate
 FROM City_Analysis;
 
--- Concept: DENSE_RANK() and PARTITION BY
--- Query Number: 35
--- Business Question: What is the third-highest distinct income among EV-interested customers in each city?
-
-WITH Income_Ranking AS (
-    SELECT
-        id,
-        City_Type,
-        Annual_Income_USD,
-        DENSE_RANK() OVER (
-            PARTITION BY City_Type
-            ORDER BY Annual_Income_USD DESC
-        ) AS Income_Rank
-    FROM EV_DATASET
-    WHERE Will_Buy_EV = 'Yes'
-      AND Annual_Income_USD IS NOT NULL
-)
-SELECT
-    id,
-    City_Type,
-    Annual_Income_USD
-FROM Income_Ranking
-WHERE Income_Rank = 3;
-
--- Concept: PERCENT_RANK()
--- Query Number: 36
+-- Query Number: 34
 -- Business Question: What is the relative income position of each EV-interested customer within their city?
 
 SELECT
@@ -765,8 +680,7 @@ FROM EV_DATASET
 WHERE Will_Buy_EV = 'Yes'
   AND Annual_Income_USD IS NOT NULL;
   
--- Concept: CUME_DIST()
--- Query Number: 37
+-- Query Number: 35
 -- Business Question: How are daily commute distances distributed among EV-interested customers in each city?
 
 SELECT
@@ -783,8 +697,7 @@ FROM EV_DATASET
 WHERE Will_Buy_EV = 'Yes'
   AND Daily_Commute_km IS NOT NULL;
   
--- Concept: AVG() Window Function with ROWS BETWEEN
--- Query Number: 38
+-- Query Number: 36
 -- Business Question: How does the moving average of EV purchase intention change across age groups?
 
 WITH Age_Groups AS (
@@ -832,8 +745,7 @@ SELECT
     ) AS Moving_Average
 FROM Purchase_Rates;
 
--- Concept: CASE WHEN and GROUP BY
--- Query Number: 39
+-- Query Number: 37
 -- Business Question: Which city types have more charging stations near homes compared with workplaces?
 
 SELECT
@@ -854,8 +766,7 @@ WHERE Charging_Stations_Near_Home IS NOT NULL
   AND Charging_Stations_Near_Work IS NOT NULL
 GROUP BY City_Type;
 
--- Concept: ROLLUP() and GROUPING()
--- Query Number: 40
+-- Query Number: 38
 -- Business Question: How does EV purchase intention vary by city and current car type, including subtotals?
 
 SELECT
@@ -874,8 +785,7 @@ FROM EV_DATASET
 WHERE Will_Buy_EV IS NOT NULL
 GROUP BY City_Type, Current_Car_Type WITH ROLLUP;
 
--- Concept: EXISTS Subquery
--- Query Number: 41
+-- Query Number: 39
 -- Business Question: Which cities have customers interested in EVs despite not having home charging facilities?
 
 SELECT DISTINCT
@@ -889,8 +799,7 @@ WHERE EXISTS (
       AND E2.Home_Charging_Possible = 'No'
 );
 
--- Concept: NOT EXISTS Subquery
--- Query Number: 42
+-- Query Number: 40
 -- Business Question: Which city types have no EV-interested customers with workplace charging stations available?
 
 SELECT DISTINCT
@@ -904,8 +813,7 @@ WHERE NOT EXISTS (
       AND E2.Charging_Stations_Near_Work > 0
 );
 
--- Concept: GROUP_CONCAT() and DISTINCT
--- Query Number: 43
+-- Query Number: 41
 -- Business Question: What different current car types are represented among customers in each city?
 
 SELECT
@@ -919,8 +827,7 @@ FROM EV_DATASET
 WHERE Current_Car_Type IS NOT NULL
 GROUP BY City_Type;
 
--- Concept: UNION ALL
--- Query Number: 44
+-- Query Number: 42
 -- Business Question: How do the total reported charging station counts near homes and workplaces compare across cities?
 
 SELECT
@@ -941,8 +848,7 @@ FROM EV_DATASET
 WHERE Charging_Stations_Near_Work IS NOT NULL
 GROUP BY City_Type;
 
--- Concept: REGEXP
--- Query Number: 45
+-- Query Number: 43
 -- Business Question: Are there any invalid city type values in the customer dataset?
 
 SELECT
@@ -952,43 +858,51 @@ FROM EV_DATASET
 WHERE City_Type IS NOT NULL
   AND City_Type NOT REGEXP '^(Urban|Rural|Suburban)$';
   
-  -- Concept: CASE WHEN and Data Validation
--- Query Number: 46
--- Business Question: Which customer records contain invalid numeric or categorical values?
+-- Query Number: 44
+-- Business Question: Which EV manufacturer records contain invalid or missing information?
 
-SELECT
-    id,
-    Age,
-    Annual_Income_USD,
-    Daily_Commute_km,
-    Number_of_Cars_Owned,
-    Environmental_Concern_Level,
-    Gender,
-    City_Type,
-    Current_Car_Type,
-    Home_Charging_Possible,
-    Subsidy_Available,
-    Range_Anxiety_Level,
-    Will_Buy_EV
-FROM EV_DATASET
+SELECT *
+FROM (
+    SELECT
+        0 AS Manufacturer_ID,
+        'Sedan' AS Current_Car_Type,
+        'Tesla' AS Manufacturer_Name,
+        'USA' AS Country,
+        'Model 3' AS EV_Model
+
+    UNION ALL
+
+    SELECT
+        9, 'Bike', 'Unknown Brand', 'India', 'Test Model'
+
+    UNION ALL
+
+    SELECT
+        10, 'SUV', '', 'USA', 'Test Model'
+
+    UNION ALL
+
+    SELECT
+        11, 'Truck', 'Ford', NULL, 'F-150 Lightning'
+
+    UNION ALL
+
+    SELECT
+        12, 'SUV', 'Tata Motors', 'India', NULL
+
+) AS Sample_Data
+
 WHERE
-       Age < 0
-    OR Annual_Income_USD < 0
-    OR Daily_Commute_km < 0
-    OR Number_of_Cars_Owned < 0
-    OR Charging_Stations_Near_Home < 0
-    OR Charging_Stations_Near_Work < 0
-    OR Environmental_Concern_Level NOT BETWEEN 1 AND 5
-    OR Gender NOT IN ('Male', 'Female','Other')
-    OR City_Type NOT IN ('Urban', 'Rural', 'Suburban')
+       Manufacturer_ID <= 0
     OR Current_Car_Type NOT IN ('Sedan', 'SUV', 'Hatchback', 'Truck')
-    OR Home_Charging_Possible NOT IN ('Yes', 'No')
-    OR Subsidy_Available NOT IN ('Yes', 'No')
-    OR Range_Anxiety_Level NOT IN ('Low', 'Medium', 'High')
-    OR Will_Buy_EV NOT IN ('Yes', 'No');
-
--- Concept: COALESCE()
--- Query Number: 47
+    OR Manufacturer_Name IS NULL
+    OR Manufacturer_Name = ''
+    OR Country IS NULL
+    OR Country = ''
+    OR EV_Model IS NULL
+    OR EV_Model = '';
+    
+-- Query Number: 45
 -- Business Question: How can missing income and commute details be identified in customer records?
 
 SELECT
@@ -1005,8 +919,7 @@ FROM EV_DATASET
 WHERE Annual_Income_USD IS NULL
    OR Daily_Commute_km IS NULL;
    
-   -- Concept: Aggregate Functions and NULLIF()
--- Query Number: 48
+-- Query Number: 46
 -- Business Question: What is the ratio of reported workplace charging stations to home charging stations?
 
 SELECT
@@ -1022,8 +935,7 @@ FROM EV_DATASET
 WHERE Charging_Stations_Near_Home IS NOT NULL
   AND Charging_Stations_Near_Work IS NOT NULL;
   
-  -- Concept: CREATE VIEW and Conditional Aggregation
--- Query Number: 49
+-- Query Number: 47
 -- Business Question: What are the key EV purchase intention, income, charging and subsidy indicators for each city?
 
 CREATE OR REPLACE VIEW EV_City_Insights AS
@@ -1081,21 +993,15 @@ SELECT
 FROM EV_DATASET
 GROUP BY City_Type;
   
--- QUERY 50
--- SQL CONCEPT: SELECT FROM VIEW, ORDER BY
+-- QUERY 48
 -- BUSINESS QUESTION:
 -- Which city type has the highest EV purchase intention?
 
 SELECT *
 FROM EV_City_Insights
-
-
 ORDER BY Purchase_Rate DESC;
 
--- Query 1: Customer and Manufacturer Details
-
--- SQL Concept:
--- INNER JOIN
+-- Query 49: Customer and Manufacturer Details
 
 SELECT
     e.id,
@@ -1109,14 +1015,8 @@ FROM EV_DATASET e
 INNER JOIN EV_Manufacturer m
     ON e.Current_Car_Type = m.Current_Car_Type;
     
--- Query 2: Complete Customer Information
-
--- SQL Concept:
--- LEFT JOIN
-
--- Business Question:
--- Display all customers and their matching
--- manufacturer information, if available.
+-- Query 50: Complete Customer Information
+-- Business Question: Display all customers and their matching manufacturer information, if available.
 
 SELECT
     e.id,
@@ -1129,14 +1029,8 @@ FROM EV_DATASET e
 LEFT JOIN EV_Manufacturer m
     ON e.Current_Car_Type = m.Current_Car_Type;
     
--- Query 3: Complete Manufacturer Information
-
--- SQL Concept:
--- RIGHT JOIN
-
--- Business Question:
--- Display all manufacturer models and their
--- matching customer vehicle categories.
+-- Query 51: Complete Manufacturer Information
+-- Business Question: Display all manufacturer models and their matching customer vehicle categories.
 
 SELECT
     e.id,
@@ -1149,14 +1043,7 @@ FROM EV_DATASET e
 RIGHT JOIN EV_Manufacturer m
     ON e.Current_Car_Type = m.Current_Car_Type;
     
--- Query 4: Customer Count by Manufacturer Model
-
--- SQL Concept:
--- LEFT JOIN
--- GROUP BY
--- COUNT()
--- ORDER BY
-
+-- Query 52: Customer Count by Manufacturer Model
 -- Business Question:
 -- How many customer records are associated
 -- with each manufacturer and EV model category?
@@ -1179,12 +1066,7 @@ GROUP BY
 
 ORDER BY Total_Customers DESC;
 
--- Query 5: SUV Customer Analysis
-
--- SQL Concept:
--- INNER JOIN
--- WHERE
-
+-- Query 53: SUV Customer Analysis
 -- Business Question:
 -- Which customers belong to the SUV category
 -- and what manufacturer models match that category?
@@ -1203,14 +1085,7 @@ INNER JOIN EV_Manufacturer m
 
 WHERE e.Current_Car_Type = 'SUV';
 
--- Query 6: High-Volume Customer Categories
-
--- SQL Concept:
--- INNER JOIN
--- GROUP BY
--- COUNT()
--- HAVING
-
+-- Query 54: High-Volume Customer Categories
 -- Business Question:Which manufacturer-model combinations are associated with more than 100,000 customer records?
 
 SELECT
